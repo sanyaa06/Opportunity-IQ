@@ -1,0 +1,6 @@
+{
+  "name": "Opportunity IQ",
+  "description": "Scaffold and architecture visualization for Opportunity IQ - a personal multi-agent job application assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # FastAPI Application Backend
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: opportunity_iq_app
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - DATABASE_URL=postgresql+asyncpg://opportunity_user:opportunity_password_secure@postgres:5432/opportunity_iq_db
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  # PostgreSQL Relational Database (Jobs, Applications, Evaluation History)
+  postgres:
+    image: postgres:16-alpine
+    container_name: opportunity_iq_postgres
+    environment:
+      POSTGRES_USER: opportunity_user
+      POSTGRES_PASSWORD: opportunity_password_secure
+      POSTGRES_DB: opportunity_iq_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opportunity_user -d opportunity_iq_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Qdrant Vector Database (Resume Chunking, Job Embeddings & RAG Retrieval)
+  qdrant:
+    image: qdrant/qdrant:v1.8.2
+    container_name: opportunity_iq_qdrant
+    ports:
+      - "6333:6333" # REST API
+      - "6334:6334" # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+
+  # Redis Cache (Session management & Evaluation caching)
+  redis:
+    image: redis:7-alpine
+    container_name: opportunity_iq_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  qdrant_storage:
+  redis_data:

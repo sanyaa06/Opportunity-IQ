@@ -1,0 +1,83 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node
+node_modules/
+dist/
+build/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Resume / local personal files
+*.pdf
+
+# Playwright/session/auth
+storage_state.json
+playwright/.auth/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+opportunity-iq/data/browser_profile/
+
+# Python virtual environments
+.venv/
+.venv312/
+venv/
+env/
+
+# Environment secrets
+.env
+.env.*
+
+# Keep example env
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Qdrant local storage
+data/qdrant_storage/
+opportunity-iq/data/qdrant_storage/
+
+# Browser / Playwright profiles
+data/browser_profile/
+opportunity-iq/data/browser_profile/
+
+# Node
+node_modules/
+dist/
+
+# macOS
+.DS_Store
+
+# Personal resumes
+*.pdf
+
+# Debug screenshots
+naukri_diagnostic.png
+opportunity-iq/naukri_diagnostic.png
